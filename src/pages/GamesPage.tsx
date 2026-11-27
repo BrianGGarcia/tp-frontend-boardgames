@@ -1,10 +1,16 @@
 import { useEffect, useState } from "react"
 import type { IGame } from "../interfaces/game.interface.ts"
 import { getGames } from "../services/game.service.ts"
+import { Link } from "react-router-dom"
 
 const GamesPage = () => {
     const [games, setGames] = useState<IGame[]>([])
     const [error, setError] = useState("")
+    const [search, setSearch] = useState("")
+    const [status, setStatus] = useState<"" | "owned" | "wishlist">("")
+    const [favoriteOnly, setFavoriteOnly] = useState(false)
+    const [sortBy, setSortBy] = useState("title")
+    const [order, setOrder] = useState<"asc" | "desc">("asc")
 
     useEffect(() => {
         const loadGames = async () => {
@@ -16,7 +22,16 @@ const GamesPage = () => {
             }
 
             try {
-                const gamesData = await getGames(token)
+                setError("")
+
+                const gamesData = await getGames(token, {
+                    title: search || undefined,
+                    status: status || undefined,
+                    favorite: favoriteOnly ? true : undefined,
+                    sortBy,
+                    order
+                })
+
                 setGames(gamesData)
             } catch (error) {
                 if (error instanceof Error) {
@@ -26,24 +41,119 @@ const GamesPage = () => {
         }
 
         loadGames()
-    }, [])
+    }, [search, status, favoriteOnly, sortBy, order])
 
     return (
-        <main>
-            <h1>Mis juegos</h1>
+        <main className="games-page">
+            <header className="games-header">
+                <div>
+                    <p className="games-subtitle">Mi colección</p>
+                    <h1>Mis juegos</h1>
+                </div>
 
-            {error && <p>{error}</p>}
+                <Link className="primary-button add-game-button" to="/games/new">
+                    + Agregar juego
+                </Link>
+            </header>
+
+            <section className="games-filters">
+                <input
+                    type="text"
+                    placeholder="Buscar por título..."
+                    value={search}
+                    onChange={(event) => setSearch(event.target.value)}
+                />
+
+                <select
+                    value={status}
+                    onChange={(event) =>
+                        setStatus(event.target.value as "" | "owned" | "wishlist")
+                    }
+                >
+                    <option value="">Todos</option>
+                    <option value="owned">En colección</option>
+                    <option value="wishlist">Wishlist</option>
+                </select>
+
+                <label className="favorite-filter">
+                    <input
+                        type="checkbox"
+                        checked={favoriteOnly}
+                        onChange={(event) => setFavoriteOnly(event.target.checked)}
+                    />
+                    Solo favoritos
+                </label>
+
+                <select
+                    value={sortBy}
+                    onChange={(event) => setSortBy(event.target.value)}
+                >
+                    <option value="title">Nombre</option>
+                    <option value="playTime">Duración</option>
+                    <option value="minPlayers">Jugadores</option>
+                </select>
+
+                <select
+                    value={order}
+                    onChange={(event) =>
+                        setOrder(event.target.value as "asc" | "desc")
+                    }
+                >
+                    <option value="asc">Ascendente</option>
+                    <option value="desc">Descendente</option>
+                </select>
+            </section>
+
+            {error && <p className="form-error">{error}</p>}
 
             {games.length === 0 && !error && (
-                <p>No tenés juegos cargados.</p>
+                <p>No se encontraron juegos.</p>
             )}
 
-            {games.map((game) => (
-                <article key={game._id}>
-                    <h2>{game.title}</h2>
-                    <p>{game.description}</p>
-                </article>
-            ))}
+            <section className="games-grid">
+                {games.map((game) => (
+                    <article className="game-card" key={game._id}>
+                        <div className="game-cover">
+                            {game.imageUrl ? (
+                                <img
+                                    src={game.imageUrl}
+                                    alt={`Portada de ${game.title}`}
+                                />
+                            ) : (
+                                <span>🎲</span>
+                            )}
+                        </div>
+
+                        <div className="game-card-content">
+                            <div className="game-card-title">
+                                <h2>{game.title}</h2>
+
+                                {game.favorite && (
+                                    <span title="Favorito">★</span>
+                                )}
+                            </div>
+
+                            <p>{game.description}</p>
+
+                            <div className="game-info">
+                                <span>
+                                    👥 {game.minPlayers}-{game.maxPlayers}
+                                </span>
+
+                                {game.playTime && (
+                                    <span>⏱ {game.playTime} min</span>
+                                )}
+                            </div>
+
+                            <span className="game-status">
+                                {game.status === "owned"
+                                    ? "En colección"
+                                    : "Wishlist"}
+                            </span>
+                        </div>
+                    </article>
+                ))}
+            </section>
         </main>
     )
 }

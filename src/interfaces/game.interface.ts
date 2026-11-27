@@ -24,4 +24,17 @@ interface ICreateGameData {
     favorite: boolean
 }
 
-export type { IGame, ICreateGameData }
+interface IGameFilters {
+    title?: string
+    status?: "owned" | "wishlist"
+    favorite?: boolean
+    category?: string
+    sortBy?: string
+    order?: "asc" | "desc"
+}
+
+export type {
+    IGame,
+    ICreateGameData,
+    IGameFilters
+}

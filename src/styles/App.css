@@ -114,3 +114,142 @@
     color: #922f41;
     font-weight: 700;
 }
+
+.games-page {
+    min-height: 100vh;
+    padding: 40px;
+    background: #f4eee4;
+    color: #211b18;
+}
+
+.games-header {
+    max-width: 1200px;
+    margin: 0 auto 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.games-header h1 {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 2.5rem;
+}
+
+.games-subtitle {
+    margin: 0 0 4px;
+    color: #922f41;
+    font-weight: 700;
+}
+
+.add-game-button {
+    width: auto;
+    padding-left: 22px;
+    padding-right: 22px;
+    text-decoration: none;
+}
+
+.games-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+}
+
+.game-card {
+    overflow: hidden;
+    background: #fffaf1;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(38, 28, 24, 0.12);
+}
+
+.game-cover {
+    height: 280px;
+    background: #ded3c4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.game-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.game-cover span {
+    font-size: 4rem;
+}
+
+.game-card-content {
+    padding: 18px;
+}
+
+.game-card-title {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: start;
+}
+
+.game-card-title h2 {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.game-card-title span {
+    color: #c8894e;
+    font-size: 1.4rem;
+}
+
+.game-card-content p {
+    color: #665b54;
+    line-height: 1.4;
+}
+
+.game-info {
+    display: flex;
+    gap: 16px;
+    margin: 16px 0;
+    font-size: 0.9rem;
+}
+
+.game-status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #eee1ce;
+    color: #6b4035;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.games-filters {
+    max-width: 1200px;
+    margin: 0 auto 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+}
+
+.games-filters input[type="text"],
+.games-filters select {
+    padding: 10px 12px;
+    border: 1px solid #d8cbbb;
+    border-radius: 8px;
+    background: #fffaf1;
+    color: #211b18;
+}
+
+.games-filters input[type="text"] {
+    min-width: 240px;
+}
+
+.favorite-filter {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}

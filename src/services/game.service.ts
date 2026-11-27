@@ -1,16 +1,51 @@
 import type {
     IGame,
-    ICreateGameData
+    ICreateGameData,
+    IGameFilters
 } from "../interfaces/game.interface.ts"
 
 const API_URL = "https://tp-api-boardgames.onrender.com"
 
-const getGames = async (token: string): Promise<IGame[]> => {
-    const response = await fetch(`${API_URL}/games`, {
-        headers: {
-            Authorization: `Bearer ${token}`
+const getGames = async (
+    token: string,
+    filters: IGameFilters = {}
+): Promise<IGame[]> => {
+    const params = new URLSearchParams()
+
+    if (filters.title) {
+        params.append("title", filters.title)
+    }
+
+    if (filters.status) {
+        params.append("status", filters.status)
+    }
+
+    if (filters.favorite !== undefined) {
+        params.append("favorite", String(filters.favorite))
+    }
+
+    if (filters.category) {
+        params.append("category", filters.category)
+    }
+
+    if (filters.sortBy) {
+        params.append("sortBy", filters.sortBy)
+    }
+
+    if (filters.order) {
+        params.append("order", filters.order)
+    }
+
+    const query = params.toString()
+
+    const response = await fetch(
+        `${API_URL}/games${query ? `?${query}` : ""}`,
+        {
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
         }
-    })
+    )
 
     const result = await response.json()
 
