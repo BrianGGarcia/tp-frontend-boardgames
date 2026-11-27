@@ -112,7 +112,7 @@ const createGame = async (
 
 const updateGame = async (
     id: string,
-    gameData: ICreateGameData,
+    gameData: Partial<ICreateGameData>,
     token: string
 ): Promise<IGame> => {
     const response = await fetch(`${API_URL}/games/${id}`, {

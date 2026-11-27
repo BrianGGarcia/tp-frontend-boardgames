@@ -6,6 +6,7 @@ import {
     getGameById,
     updateGame
 } from "../services/game.service.ts"
+import { Header } from "../components/Header.tsx"
 
 const GameFormPage = () => {
     const [title, setTitle] = useState("")
@@ -118,196 +119,214 @@ const GameFormPage = () => {
     }
 
     return (
-        <main className="game-form-page">
-            <header className="game-form-header">
-                <button
-                    type="button"
-                    className="back-button"
-                    onClick={() => navigate("/games")}
-                >
-                    ←
-                </button>
+        <>
+            <Header />
 
-                <div>
-                    <h1>{id ? "Editar juego" : "Agregar juego"}</h1>
-                    <p>
-                        {id
-                            ? "Modificá los datos del juego."
-                            : "Completá los datos del juego."}
-                    </p>
-                </div>
-            </header>
+            <main className="game-form-page">
+                <header className="game-form-header">
+                    <button
+                        type="button"
+                        className="back-button"
+                        onClick={() => navigate("/games")}
+                        aria-label="Volver"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M19 12H5" />
+                            <path d="M11 6l-6 6 6 6" />
+                        </svg>
+                    </button>
 
-            <form className="game-form-card" onSubmit={handleSubmit}>
-                <div className="game-form-grid">
-                    <div className="game-form-column">
-                        <div>
-                            <label htmlFor="title">Título</label>
-                            <input
-                                id="title"
-                                type="text"
-                                value={title}
-                                onChange={(event) => setTitle(event.target.value)}
-                                required
-                            />
-                        </div>
-
-                        <div>
-                            <label htmlFor="description">Descripción</label>
-                            <textarea
-                                id="description"
-                                value={description}
-                                onChange={(event) => setDescription(event.target.value)}
-                            />
-                        </div>
-
-                        <div>
-                            <label htmlFor="imageUrl">URL de imagen</label>
-                            <input
-                                id="imageUrl"
-                                type="url"
-                                value={imageUrl}
-                                onChange={(event) => setImageUrl(event.target.value)}
-                            />
-                        </div>
+                    <div>
+                        <h1>{id ? "Editar juego" : "Agregar juego"}</h1>
+                        <p>
+                            {id
+                                ? "Modificá los datos del juego."
+                                : "Completá los datos del juego."}
+                        </p>
                     </div>
+                </header>
 
-                    <div className="game-form-column">
-                        <div>
-                            <label htmlFor="minPlayers">Mínimo de jugadores</label>
-                            <input
-                                id="minPlayers"
-                                type="number"
-                                min="1"
-                                value={minPlayers}
-                                onChange={(event) =>
-                                    setMinPlayers(Number(event.target.value))
-                                }
-                                required
-                            />
-                        </div>
-
-                        <div>
-                            <label htmlFor="maxPlayers">Máximo de jugadores</label>
-                            <input
-                                id="maxPlayers"
-                                type="number"
-                                min="1"
-                                value={maxPlayers}
-                                onChange={(event) =>
-                                    setMaxPlayers(Number(event.target.value))
-                                }
-                                required
-                            />
-                        </div>
-
-                        <div>
-                            <label htmlFor="playTime">Duración en minutos</label>
-                            <input
-                                id="playTime"
-                                type="number"
-                                min="1"
-                                value={playTime}
-                                onChange={(event) =>
-                                    setPlayTime(Number(event.target.value))
-                                }
-                            />
-                        </div>
-
-                        <div>
-                            <label htmlFor="category">Categoría</label>
-
-                            <select
-                                id="category"
-                                value={category}
-                                onChange={(event) => setCategory(event.target.value)}
-                            >
-                                <option value="">Seleccioná una categoría</option>
-                                <option value="Estrategia">Estrategia</option>
-                                <option value="Aventura">Aventura</option>
-                                <option value="Familiar">Familiar</option>
-                                <option value="Party">Party</option>
-                                <option value="Cooperativo">Cooperativo</option>
-                                <option value="Cartas">Cartas</option>
-                                <option value="Construcción de mazos">Construcción de mazos</option>
-                                <option value="Gestión">Gestión</option>
-                                <option value="Deducción">Deducción</option>
-                                <option value="Abstracto">Abstracto</option>
-                                <option value="Otro">Otro</option>
-                            </select>
-
-                            {category === "Otro" && (
+                <form className="game-form-card" onSubmit={handleSubmit}>
+                    <p className="required-fields-note">
+                        <span className="required-mark">*</span> Campos obligatorios
+                    </p>
+                    <div className="game-form-grid">
+                        <div className="game-form-column">
+                            <div>
+                                <label htmlFor="title">
+                                    Título <span className="required-mark">*</span>
+                                </label>
                                 <input
+                                    id="title"
                                     type="text"
-                                    placeholder="Escribí la categoría"
-                                    value={otherCategory}
-                                    onChange={(event) => setOtherCategory(event.target.value)}
+                                    placeholder="Ej: Ark Nova"
+                                    value={title}
+                                    onChange={(event) => setTitle(event.target.value)}
+                                    required
                                 />
-                            )}
-                        </div>
+                            </div>
 
-                        <div>
-                            <label>Estado</label>
+                            <div>
+                                <label htmlFor="description">Descripción</label>
+                                <textarea
+                                    id="description"
+                                    value={description}
+                                    placeholder="Breve descripción del juego..."
+                                    onChange={(event) => setDescription(event.target.value)}
+                                />
+                            </div>
 
-                            <div className="status-options">
-                                <label>
-                                    <input
-                                        type="radio"
-                                        name="status"
-                                        value="owned"
-                                        checked={status === "owned"}
-                                        onChange={() => setStatus("owned")}
-                                    />
-                                    En mi colección
-                                </label>
-
-                                <label>
-                                    <input
-                                        type="radio"
-                                        name="status"
-                                        value="wishlist"
-                                        checked={status === "wishlist"}
-                                        onChange={() => setStatus("wishlist")}
-                                    />
-                                    En mi wishlist
-                                </label>
+                            <div>
+                                <label htmlFor="imageUrl">URL de imagen</label>
+                                <input
+                                    id="imageUrl"
+                                    type="url"
+                                    placeholder="https://..."
+                                    value={imageUrl}
+                                    onChange={(event) => setImageUrl(event.target.value)}
+                                />
                             </div>
                         </div>
 
-                        <label className="favorite-option">
-                            <input
-                                type="checkbox"
-                                checked={favorite}
-                                onChange={(event) =>
-                                    setFavorite(event.target.checked)
-                                }
-                            />
-                            Favorito
-                        </label>
+                        <div className="game-form-column">
+                            <div>
+                                <label htmlFor="minPlayers">
+                                    Mínimo de jugadores <span className="required-mark">*</span>
+                                </label>
+                                <input
+                                    id="minPlayers"
+                                    type="number"
+                                    min="1"
+                                    placeholder="Ej: 1"
+                                    value={minPlayers}
+                                    onChange={(event) => setMinPlayers(Number(event.target.value))}
+                                    required
+                                />
+                            </div>
+
+                            <div>
+                                <label htmlFor="maxPlayers">
+                                    Máximo de jugadores <span className="required-mark">*</span>
+                                </label>
+                                <input
+                                    id="maxPlayers"
+                                    type="number"
+                                    min="1"
+                                    placeholder="Ej: 4"
+                                    value={maxPlayers}
+                                    onChange={(event) => setMaxPlayers(Number(event.target.value))}
+                                    required
+                                />
+                            </div>
+
+                            <div>
+                                <label htmlFor="playTime">Duración en minutos</label>
+                                <input
+                                    id="playTime"
+                                    type="number"
+                                    min="1"
+                                    value={playTime}
+                                    onChange={(event) =>
+                                        setPlayTime(Number(event.target.value))
+                                    }
+                                />
+                            </div>
+
+                            <div>
+                                <label htmlFor="category">Categoría</label>
+
+                                <select
+                                    id="category"
+                                    value={category}
+                                    onChange={(event) => setCategory(event.target.value)}
+                                >
+                                    <option value="">Seleccioná una categoría</option>
+                                    <option value="Estrategia">Estrategia</option>
+                                    <option value="Aventura">Aventura</option>
+                                    <option value="Familiar">Familiar</option>
+                                    <option value="Party">Party</option>
+                                    <option value="Cooperativo">Cooperativo</option>
+                                    <option value="Cartas">Cartas</option>
+                                    <option value="Construcción de mazos">Construcción de mazos</option>
+                                    <option value="Gestión">Gestión</option>
+                                    <option value="Deducción">Deducción</option>
+                                    <option value="Abstracto">Abstracto</option>
+                                    <option value="Otro">Otro</option>
+                                </select>
+
+                                {category === "Otro" && (
+                                    <input
+                                        type="text"
+                                        placeholder="Escribí la categoría"
+                                        value={otherCategory}
+                                        onChange={(event) => setOtherCategory(event.target.value)}
+                                    />
+                                )}
+                            </div>
+
+                            <div>
+                                <label>Estado</label>
+
+                                <div className="status-options">
+                                    <label>
+                                        <input
+                                            type="radio"
+                                            name="status"
+                                            value="owned"
+                                            checked={status === "owned"}
+                                            onChange={() => setStatus("owned")}
+                                        />
+                                        En mi colección
+                                    </label>
+
+                                    <label>
+                                        <input
+                                            type="radio"
+                                            name="status"
+                                            value="wishlist"
+                                            checked={status === "wishlist"}
+                                            onChange={() => setStatus("wishlist")}
+                                        />
+                                        En mi wishlist
+                                    </label>
+                                </div>
+                            </div>
+
+                            <label className="favorite-option">
+                                <input
+                                    type="checkbox"
+                                    checked={favorite}
+                                    onChange={(event) =>
+                                        setFavorite(event.target.checked)
+                                    }
+                                />
+                                Favorito
+                            </label>
+                        </div>
                     </div>
-                </div>
 
-                {error && (
-                    <p className="form-error">
-                        {error}
-                    </p>
-                )}
+                    {error && (
+                        <p className="form-error">
+                            {error}
+                        </p>
+                    )}
 
-                <div className="game-form-actions">
-                    <button
-                        type="button"
-                        className="cancel-button"
-                        onClick={() => navigate("/games")}
-                    >
-                        Cancelar
-                    </button>
+                    <div className="game-form-actions">
+                        <button
+                            type="button"
+                            className="cancel-button"
+                            onClick={() => navigate("/games")}
+                        >
+                            Cancelar
+                        </button>
 
-                    <button type="submit">
-                        {isEditing ? "Guardar cambios" : "Guardar juego"}
-                    </button>
-                </div>
-            </form>
-        </main>
+                        <button type="submit">
+                            {isEditing ? "Guardar cambios" : "Guardar juego"}
+                        </button>
+                    </div>
+                </form>
+            </main>
+        </>
     )
 }
 
