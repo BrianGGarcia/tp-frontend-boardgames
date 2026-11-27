@@ -12,6 +12,7 @@ function App() {
       <Route path="/register" element={<RegisterPage />} />
       <Route path="/games" element={<GamesPage />} />
       <Route path="/games/new" element={<GameFormPage />} />
+      <Route path="/games/:id/edit" element={<GameFormPage />} />
     </Routes>
   )
 }

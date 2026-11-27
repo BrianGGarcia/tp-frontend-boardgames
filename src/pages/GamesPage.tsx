@@ -151,6 +151,12 @@ const GamesPage = () => {
                                     : "Wishlist"}
                             </span>
                         </div>
+                        <Link
+                            to={`/games/${game._id}/edit`}
+                            className="edit-game-link"
+                        >
+                            Editar
+                        </Link>
                     </article>
                 ))}
             </section>

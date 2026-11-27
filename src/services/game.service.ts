@@ -56,6 +56,25 @@ const getGames = async (
     return result.data
 }
 
+const getGameById = async (
+    id: string,
+    token: string
+): Promise<IGame> => {
+    const response = await fetch(`${API_URL}/games/${id}`, {
+        headers: {
+            Authorization: `Bearer ${token}`
+        }
+    })
+
+    const result = await response.json()
+
+    if (!response.ok) {
+        throw new Error(result.error || "Error al obtener el juego")
+    }
+
+    return result.data
+}
+
 const createGame = async (
     gameData: ICreateGameData,
     token: string
@@ -78,4 +97,32 @@ const createGame = async (
     return result.data
 }
 
-export { getGames, createGame }
+const updateGame = async (
+    id: string,
+    gameData: ICreateGameData,
+    token: string
+): Promise<IGame> => {
+    const response = await fetch(`${API_URL}/games/${id}`, {
+        method: "PATCH",
+        headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify(gameData)
+    })
+
+    const result = await response.json()
+
+    if (!response.ok) {
+        throw new Error(result.error || "Error al actualizar el juego")
+    }
+
+    return result.data
+}
+
+export {
+    getGames,
+    getGameById,
+    createGame,
+    updateGame
+}

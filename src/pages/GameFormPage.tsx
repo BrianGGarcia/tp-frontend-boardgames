@@ -1,7 +1,11 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import type { SubmitEvent } from "react"
-import { useNavigate } from "react-router-dom"
-import { createGame } from "../services/game.service.ts"
+import { useNavigate, useParams } from "react-router-dom"
+import {
+    createGame,
+    getGameById,
+    updateGame
+} from "../services/game.service.ts"
 
 const GameFormPage = () => {
     const [title, setTitle] = useState("")
@@ -16,6 +20,43 @@ const GameFormPage = () => {
     const [error, setError] = useState("")
 
     const navigate = useNavigate()
+    const { id } = useParams()
+    const isEditing = Boolean(id)
+
+    useEffect(() => {
+        const loadGame = async () => {
+            if (!id) {
+                return
+            }
+
+            const token = localStorage.getItem("token")
+
+            if (!token) {
+                setError("No hay una sesión iniciada")
+                return
+            }
+
+            try {
+                const game = await getGameById(id, token)
+
+                setTitle(game.title)
+                setDescription(game.description || "")
+                setMinPlayers(game.minPlayers)
+                setMaxPlayers(game.maxPlayers)
+                setPlayTime(game.playTime || 30)
+                setCategory(game.category || "")
+                setImageUrl(game.imageUrl || "")
+                setStatus(game.status)
+                setFavorite(game.favorite)
+            } catch (error) {
+                if (error instanceof Error) {
+                    setError(error.message)
+                }
+            }
+        }
+
+        loadGame()
+    }, [id])
 
     const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
         event.preventDefault()
@@ -29,20 +70,23 @@ const GameFormPage = () => {
         }
 
         try {
-            await createGame(
-                {
-                    title,
-                    description,
-                    minPlayers,
-                    maxPlayers,
-                    playTime,
-                    category,
-                    imageUrl,
-                    status,
-                    favorite
-                },
-                token
-            )
+            const gameData = {
+                title,
+                description,
+                minPlayers,
+                maxPlayers,
+                playTime,
+                category,
+                imageUrl,
+                status,
+                favorite
+            }
+
+            if (isEditing && id) {
+                await updateGame(id, gameData, token)
+            } else {
+                await createGame(gameData, token)
+            }
 
             navigate("/games")
         } catch (error) {
@@ -54,7 +98,7 @@ const GameFormPage = () => {
 
     return (
         <main className="game-form-page">
-            <h1>Agregar juego</h1>
+            <h1>{isEditing ? "Editar juego" : "Agregar juego"}</h1>
 
             <form className="game-form-card" onSubmit={handleSubmit}>
                 <div>
@@ -158,7 +202,7 @@ const GameFormPage = () => {
                 {error && <p>{error}</p>}
 
                 <button type="submit">
-                    Guardar juego
+                    {isEditing ? "Guardar cambios" : "Guardar juego"}
                 </button>
             </form>
         </main>

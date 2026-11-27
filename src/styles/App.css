@@ -325,3 +325,15 @@
 .game-form-card button:hover {
     background: #812638;
 }
+
+.edit-game-link {
+    display: inline-block;
+    margin-top: 12px;
+    color: #9c3043;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.edit-game-link:hover {
+    text-decoration: underline;
+}
