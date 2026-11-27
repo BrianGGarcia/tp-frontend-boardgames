@@ -181,23 +181,25 @@ const GamesPage = () => {
                                     ? "En colección"
                                     : "Wishlist"}
                             </span>
-                        </div>
-                        <div className="game-actions">
-                            <Link
-                                to={`/games/${game._id}/edit`}
-                                className="edit-game-link"
-                            >
-                                Editar
-                            </Link>
 
-                            <button
-                                type="button"
-                                className="delete-game-button"
-                                onClick={() => handleDelete(game)}
-                            >
-                                Eliminar
-                            </button>
+                            <div className="game-actions">
+                                <Link
+                                    to={`/games/${game._id}/edit`}
+                                    className="edit-game-link"
+                                >
+                                    Editar
+                                </Link>
+
+                                <button
+                                    type="button"
+                                    className="delete-game-button"
+                                    onClick={() => handleDelete(game)}
+                                >
+                                    Eliminar
+                                </button>
+                            </div>
                         </div>
+
                     </article>
                 ))}
             </section>

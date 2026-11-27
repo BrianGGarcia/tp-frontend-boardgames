@@ -76,6 +76,7 @@
     border-radius: 7px;
     background: #fffdfa;
     font: inherit;
+    box-sizing: border-box;
 }
 
 .form-group input:focus {
@@ -115,6 +116,8 @@
     font-weight: 700;
 }
 
+/* Games */
+
 .games-page {
     min-height: 100vh;
     padding: 40px;
@@ -149,6 +152,38 @@
     padding-right: 22px;
     text-decoration: none;
 }
+
+/* Filters */
+
+.games-filters {
+    max-width: 1200px;
+    margin: 0 auto 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+}
+
+.games-filters input[type="text"],
+.games-filters select {
+    padding: 10px 12px;
+    border: 1px solid #d8cbbb;
+    border-radius: 8px;
+    background: #fffaf1;
+    color: #211b18;
+}
+
+.games-filters input[type="text"] {
+    min-width: 240px;
+}
+
+.favorite-filter {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Game cards */
 
 .games-grid {
     max-width: 1200px;
@@ -190,8 +225,8 @@
 .game-card-title {
     display: flex;
     justify-content: space-between;
+    align-items: flex-start;
     gap: 12px;
-    align-items: start;
 }
 
 .game-card-title h2 {
@@ -226,33 +261,50 @@
     font-weight: 700;
 }
 
-.games-filters {
-    max-width: 1200px;
-    margin: 0 auto 28px;
+/* Game actions */
+
+.game-actions {
     display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
 }
 
-.games-filters input[type="text"],
-.games-filters select {
-    padding: 10px 12px;
+.edit-game-link,
+.delete-game-button {
+    flex: 1;
+    padding: 8px 10px;
+    border-radius: 7px;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.edit-game-link {
     border: 1px solid #d8cbbb;
-    border-radius: 8px;
+    background: #f1e3d2;
+    color: #7d2637;
+    text-decoration: none;
+}
+
+.edit-game-link:hover {
+    background: #e6d1ba;
+}
+
+.delete-game-button {
+    border: 1px solid #9c3043;
     background: #fffaf1;
-    color: #211b18;
+    color: #9c3043;
 }
 
-.games-filters input[type="text"] {
-    min-width: 240px;
+.delete-game-button:hover {
+    background: #9c3043;
+    color: white;
 }
 
-.favorite-filter {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
+/* Game form */
 
 .game-form-page {
     min-height: 100vh;
@@ -324,16 +376,4 @@
 
 .game-form-card button:hover {
     background: #812638;
-}
-
-.edit-game-link {
-    display: inline-block;
-    margin-top: 12px;
-    color: #9c3043;
-    font-weight: 700;
-    text-decoration: none;
-}
-
-.edit-game-link:hover {
-    text-decoration: underline;
 }
