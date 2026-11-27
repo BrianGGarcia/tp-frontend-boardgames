@@ -4,13 +4,16 @@ import { RegisterPage } from "./pages/RegisterPage.tsx"
 import { GamesPage } from "./pages/GamesPage.tsx"
 import { GameFormPage } from "./pages/GameFormPage.tsx"
 import { ProtectedRoute } from "./components/ProtectedRoute.tsx"
+import { PublicRoute } from "./components/PublicRoute.tsx"
 import "./styles/App.css"
 
 function App() {
   return (
     <Routes>
-      <Route path="/" element={<LoginPage />} />
-      <Route path="/register" element={<RegisterPage />} />
+      <Route element={<PublicRoute />}>
+        <Route path="/" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+      </Route>
 
       <Route element={<ProtectedRoute />}>
         <Route path="/games" element={<GamesPage />} />
