@@ -253,3 +253,75 @@
     align-items: center;
     gap: 6px;
 }
+
+.game-form-page {
+    min-height: 100vh;
+    padding: 40px 20px;
+    background: #f4eee4;
+    color: #211b18;
+}
+
+.game-form-page h1 {
+    max-width: 700px;
+    margin: 0 auto 24px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 2.4rem;
+}
+
+.game-form-card {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 28px;
+    background: #fffaf1;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(38, 28, 24, 0.12);
+}
+
+.game-form-card>div {
+    margin-bottom: 18px;
+}
+
+.game-form-card label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 700;
+}
+
+.game-form-card input,
+.game-form-card textarea,
+.game-form-card select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d8cbbb;
+    border-radius: 8px;
+    background: #fffdf8;
+    color: #211b18;
+    font: inherit;
+    box-sizing: border-box;
+}
+
+.game-form-card textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.game-form-card input[type="checkbox"] {
+    width: auto;
+    margin-right: 8px;
+}
+
+.game-form-card button {
+    width: 100%;
+    margin-top: 18px;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #9c3043;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.game-form-card button:hover {
+    background: #812638;
+}

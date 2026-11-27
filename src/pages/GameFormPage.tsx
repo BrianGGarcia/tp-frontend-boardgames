@@ -53,10 +53,10 @@ const GameFormPage = () => {
     }
 
     return (
-        <main>
+        <main className="game-form-page">
             <h1>Agregar juego</h1>
 
-            <form onSubmit={handleSubmit}>
+            <form className="game-form-card" onSubmit={handleSubmit}>
                 <div>
                     <label htmlFor="title">Título</label>
                     <input
