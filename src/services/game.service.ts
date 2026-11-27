@@ -6,6 +6,13 @@ import type {
 
 const API_URL = "https://tp-api-boardgames.onrender.com"
 
+const handleUnauthorized = (response: Response) => {
+    if (response.status === 401) {
+        localStorage.removeItem("token")
+        window.location.href = "/"
+    }
+}
+
 const getGames = async (
     token: string,
     filters: IGameFilters = {}
@@ -47,6 +54,8 @@ const getGames = async (
         }
     )
 
+    handleUnauthorized(response)
+
     const result = await response.json()
 
     if (!response.ok) {
@@ -65,6 +74,8 @@ const getGameById = async (
             Authorization: `Bearer ${token}`
         }
     })
+
+    handleUnauthorized(response)
 
     const result = await response.json()
 
@@ -87,6 +98,8 @@ const createGame = async (
         },
         body: JSON.stringify(gameData)
     })
+
+    handleUnauthorized(response)
 
     const result = await response.json()
 
@@ -111,6 +124,8 @@ const updateGame = async (
         body: JSON.stringify(gameData)
     })
 
+    handleUnauthorized(response)
+
     const result = await response.json()
 
     if (!response.ok) {
@@ -130,6 +145,8 @@ const deleteGame = async (
             Authorization: `Bearer ${token}`
         }
     })
+
+    handleUnauthorized(response)
 
     const result = await response.json()
 
