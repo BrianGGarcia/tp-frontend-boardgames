@@ -1,0 +1,116 @@
+.auth-page {
+    min-height: 100vh;
+    padding: 48px 20px;
+    background:
+        radial-gradient(circle at 85% 35%, #d39a55 0 8%, transparent 8.2%),
+        linear-gradient(145deg, #221f23, #30252a 55%, #432c32);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #211b18;
+}
+
+.auth-header {
+    width: 100%;
+    max-width: 420px;
+    margin-bottom: 24px;
+    text-align: center;
+    color: #f5ead7;
+}
+
+.auth-header h1 {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 3rem;
+}
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.auth-divider span:not(.auth-dice) {
+    width: 100px;
+    height: 2px;
+    background: #c8894e;
+}
+
+.auth-dice {
+    font-size: 1.6rem;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 32px;
+    background: #fff8eb;
+    border-radius: 16px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+}
+
+.auth-card h2 {
+    margin: 0 0 28px;
+    text-align: center;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 2rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    font-weight: 700;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #b9afa4;
+    border-radius: 7px;
+    background: #fffdfa;
+    font: inherit;
+}
+
+.form-group input:focus {
+    outline: 2px solid #943445;
+    border-color: transparent;
+}
+
+.primary-button {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 7px;
+    background: #922f41;
+    color: white;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.primary-button:hover {
+    background: #792536;
+}
+
+.form-error {
+    margin: -6px 0 16px;
+    color: #b42318;
+    font-size: 0.9rem;
+}
+
+.auth-link {
+    margin: 22px 0 0;
+    text-align: center;
+}
+
+.auth-link a {
+    color: #922f41;
+    font-weight: 700;
+}

@@ -1,8 +1,9 @@
 import { Route, Routes } from "react-router-dom"
-import { LoginPage } from "./pages/LoginPage"
-import { RegisterPage } from "./pages/RegisterPage"
-import { GamesPage } from "./pages/GamesPage"
-import { GameFormPage } from "./pages/GameFormPage"
+import { LoginPage } from "./pages/LoginPage.tsx"
+import { RegisterPage } from "./pages/RegisterPage.tsx"
+import { GamesPage } from "./pages/GamesPage.tsx"
+import { GameFormPage } from "./pages/GameFormPage.tsx"
+import "./styles/App.css"
 
 function App() {
   return (
