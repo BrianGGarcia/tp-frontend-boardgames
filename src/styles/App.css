@@ -1,9 +1,31 @@
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap");
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Nunito", sans-serif;
+    color: #211b18;
+}
+
+/* =========================
+   LOGIN / REGISTER
+========================= */
+
 .auth-page {
     min-height: 100vh;
     padding: 48px 20px;
     background:
-        radial-gradient(circle at 85% 35%, #d39a55 0 8%, transparent 8.2%),
-        linear-gradient(145deg, #221f23, #30252a 55%, #432c32);
+        radial-gradient(circle at 85% 35%,
+            #d39a55 0 8%,
+            transparent 8.2%),
+        linear-gradient(145deg,
+            #221f23,
+            #30252a 55%,
+            #432c32);
+
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -20,8 +42,8 @@
 
 .auth-header h1 {
     margin: 0;
-    font-family: Georgia, "Times New Roman", serif;
     font-size: 3rem;
+    font-weight: 800;
 }
 
 .auth-divider {
@@ -54,8 +76,8 @@
 .auth-card h2 {
     margin: 0 0 28px;
     text-align: center;
-    font-family: Georgia, "Times New Roman", serif;
     font-size: 2rem;
+    font-weight: 800;
 }
 
 .form-group {
@@ -76,7 +98,6 @@
     border-radius: 7px;
     background: #fffdfa;
     font: inherit;
-    box-sizing: border-box;
 }
 
 .form-group input:focus {
@@ -101,9 +122,12 @@
 }
 
 .form-error {
-    margin: -6px 0 16px;
     color: #b42318;
     font-size: 0.9rem;
+}
+
+.auth-card .form-error {
+    margin: -6px 0 16px;
 }
 
 .auth-link {
@@ -116,7 +140,9 @@
     font-weight: 700;
 }
 
-/* Games */
+/* =========================
+   GAMES PAGE
+========================= */
 
 .games-page {
     min-height: 100vh;
@@ -126,8 +152,10 @@
 }
 
 .games-header {
+    width: 100%;
     max-width: 1200px;
     margin: 0 auto 32px;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -136,8 +164,8 @@
 
 .games-header h1 {
     margin: 0;
-    font-family: Georgia, "Times New Roman", serif;
     font-size: 2.5rem;
+    font-weight: 800;
 }
 
 .games-subtitle {
@@ -146,18 +174,45 @@
     font-weight: 700;
 }
 
+.games-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
 .add-game-button {
     width: auto;
     padding-left: 22px;
     padding-right: 22px;
     text-decoration: none;
+    white-space: nowrap;
 }
 
-/* Filters */
+.logout-button {
+    padding: 12px 18px;
+    border: 1px solid #9c3043;
+    border-radius: 7px;
+    background: transparent;
+    color: #9c3043;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.logout-button:hover {
+    background: #9c3043;
+    color: white;
+}
+
+/* =========================
+   FILTERS
+========================= */
 
 .games-filters {
+    width: 100%;
     max-width: 1200px;
     margin: 0 auto 28px;
+
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
@@ -171,6 +226,7 @@
     border-radius: 8px;
     background: #fffaf1;
     color: #211b18;
+    font: inherit;
 }
 
 .games-filters input[type="text"] {
@@ -183,26 +239,49 @@
     gap: 6px;
 }
 
-/* Game cards */
+.games-message {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto 20px;
+}
+
+/* =========================
+   GAME GRID
+========================= */
 
 .games-grid {
+    width: 100%;
     max-width: 1200px;
     margin: 0 auto;
+
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fill,
+            minmax(240px, 1fr));
     gap: 24px;
+    align-items: stretch;
 }
+
+/* =========================
+   GAME CARD
+========================= */
 
 .game-card {
     overflow: hidden;
     background: #fffaf1;
     border-radius: 14px;
     box-shadow: 0 6px 18px rgba(38, 28, 24, 0.12);
+
+    display: flex;
+    flex-direction: column;
+    height: 100%;
 }
 
 .game-cover {
     height: 280px;
+    flex-shrink: 0;
+
     background: #ded3c4;
+
     display: flex;
     align-items: center;
     justify-content: center;
@@ -220,9 +299,15 @@
 
 .game-card-content {
     padding: 18px;
+
+    display: flex;
+    flex-direction: column;
+    flex: 1;
 }
 
 .game-card-title {
+    min-height: 58px;
+
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
@@ -231,59 +316,86 @@
 
 .game-card-title h2 {
     margin: 0;
-    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.4rem;
+    line-height: 1.25;
+    font-weight: 800;
 }
 
 .game-card-title span {
+    flex-shrink: 0;
     color: #c8894e;
     font-size: 1.4rem;
 }
 
-.game-card-content p {
+.game-description {
+    margin: 10px 0 0;
+    min-height: 4.2em;
+
     color: #665b54;
     line-height: 1.4;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+
+    overflow: hidden;
 }
 
 .game-info {
     display: flex;
+    flex-wrap: wrap;
     gap: 16px;
+
     margin: 16px 0;
     font-size: 0.9rem;
 }
 
+.game-card-footer {
+    margin-top: auto;
+}
+
 .game-status {
     display: inline-block;
+    width: fit-content;
+
     padding: 6px 10px;
     border-radius: 20px;
+
     background: #eee1ce;
     color: #6b4035;
+
     font-size: 0.8rem;
     font-weight: 700;
 }
 
-/* Game actions */
+/* =========================
+   CARD ACTIONS
+========================= */
 
 .game-actions {
     display: flex;
     gap: 8px;
-    margin-top: 16px;
+    margin-top: 12px;
 }
 
 .edit-game-link,
 .delete-game-button {
     flex: 1;
-    padding: 8px 10px;
+
+    padding: 8px 12px;
     border-radius: 7px;
+
     font: inherit;
     font-size: 0.85rem;
     font-weight: 700;
+
     text-align: center;
     cursor: pointer;
-    box-sizing: border-box;
 }
 
 .edit-game-link {
-    border: 1px solid #d8cbbb;
+    border: 1px solid #dbc7ad;
     background: #f1e3d2;
     color: #7d2637;
     text-decoration: none;
@@ -295,7 +407,7 @@
 
 .delete-game-button {
     border: 1px solid #9c3043;
-    background: #fffaf1;
+    background: transparent;
     color: #9c3043;
 }
 
@@ -304,7 +416,9 @@
     color: white;
 }
 
-/* Game form */
+/* =========================
+   GAME FORM
+========================= */
 
 .game-form-page {
     min-height: 100vh;
@@ -313,24 +427,70 @@
     color: #211b18;
 }
 
-.game-form-page h1 {
-    max-width: 700px;
+.game-form-header {
+    width: 100%;
+    max-width: 960px;
     margin: 0 auto 24px;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 2.4rem;
+
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.game-form-header h1 {
+    margin: 0;
+    font-size: 2.2rem;
+    font-weight: 800;
+}
+
+.game-form-header p {
+    margin: 2px 0 0;
+    color: #665b54;
+}
+
+.back-button {
+    width: 46px;
+    height: 46px;
+
+    border: 1px solid #9c3043;
+    border-radius: 8px;
+
+    background: transparent;
+    color: #9c3043;
+
+    font: inherit;
+    font-size: 1.3rem;
+
+    cursor: pointer;
+}
+
+.back-button:hover {
+    background: #9c3043;
+    color: white;
 }
 
 .game-form-card {
-    max-width: 700px;
+    width: 100%;
+    max-width: 960px;
     margin: 0 auto;
     padding: 28px;
+
     background: #fffaf1;
     border-radius: 14px;
+
     box-shadow: 0 6px 18px rgba(38, 28, 24, 0.12);
 }
 
-.game-form-card>div {
-    margin-bottom: 18px;
+.game-form-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 28px;
+}
+
+.game-form-column {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
 }
 
 .game-form-card label {
@@ -344,12 +504,14 @@
 .game-form-card select {
     width: 100%;
     padding: 10px 12px;
+
     border: 1px solid #d8cbbb;
     border-radius: 8px;
+
     background: #fffdf8;
     color: #211b18;
+
     font: inherit;
-    box-sizing: border-box;
 }
 
 .game-form-card textarea {
@@ -357,45 +519,158 @@
     resize: vertical;
 }
 
-.game-form-card input[type="checkbox"] {
-    width: auto;
-    margin-right: 8px;
+.game-form-card input:focus,
+.game-form-card textarea:focus,
+.game-form-card select:focus {
+    outline: 2px solid #943445;
+    border-color: transparent;
 }
 
-.game-form-card button {
-    width: 100%;
-    margin-top: 18px;
-    padding: 12px;
-    border: none;
+/* =========================
+   FORM STATUS
+========================= */
+
+.status-options {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+    margin-top: 8px;
+}
+
+.status-options label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin: 0;
+    font-weight: 600;
+}
+
+.status-options input[type="radio"] {
+    width: auto;
+    margin: 0;
+}
+
+.favorite-option {
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+
+    margin-top: 4px;
+}
+
+.favorite-option input[type="checkbox"] {
+    width: auto;
+    margin: 0;
+}
+
+/* =========================
+   FORM ACTIONS
+========================= */
+
+.game-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+
+    margin-top: 28px;
+}
+
+.game-form-actions button {
+    min-width: 140px;
+    padding: 11px 18px;
+
     border-radius: 8px;
-    background: #9c3043;
-    color: white;
+
+    font: inherit;
     font-weight: 700;
+
     cursor: pointer;
 }
 
-.game-form-card button:hover {
+.game-form-actions button[type="submit"] {
+    border: 1px solid #9c3043;
+    background: #9c3043;
+    color: white;
+}
+
+.game-form-actions button[type="submit"]:hover {
     background: #812638;
 }
 
-.games-header-actions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.logout-button {
-    padding: 12px 18px;
+.cancel-button {
     border: 1px solid #9c3043;
-    border-radius: 7px;
     background: transparent;
     color: #9c3043;
-    font: inherit;
-    font-weight: 700;
-    cursor: pointer;
 }
 
-.logout-button:hover {
-    background: #9c3043;
-    color: white;
+.cancel-button:hover {
+    background: #f1e3d2;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 800px) {
+    .games-page {
+        padding: 28px 20px;
+    }
+
+    .games-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .games-header-actions {
+        width: 100%;
+    }
+
+    .game-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .status-options {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 560px) {
+    .games-header-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .add-game-button,
+    .logout-button {
+        width: 100%;
+        text-align: center;
+    }
+
+    .games-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .games-filters input[type="text"] {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .game-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .game-form-actions button {
+        width: 100%;
+    }
+}
+
+.game-category {
+    margin-bottom: 14px;
+    color: #665b54;
+    font-size: 0.9rem;
+    font-weight: 600;
 }

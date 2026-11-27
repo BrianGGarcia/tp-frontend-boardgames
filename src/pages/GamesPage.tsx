@@ -116,7 +116,12 @@ const GamesPage = () => {
                 <select
                     value={status}
                     onChange={(event) =>
-                        setStatus(event.target.value as "" | "owned" | "wishlist")
+                        setStatus(
+                            event.target.value as
+                            | ""
+                            | "owned"
+                            | "wishlist"
+                        )
                     }
                 >
                     <option value="">Todos</option>
@@ -128,7 +133,9 @@ const GamesPage = () => {
                     <input
                         type="checkbox"
                         checked={favoriteOnly}
-                        onChange={(event) => setFavoriteOnly(event.target.checked)}
+                        onChange={(event) =>
+                            setFavoriteOnly(event.target.checked)
+                        }
                     />
                     Solo favoritos
                 </label>
@@ -145,7 +152,9 @@ const GamesPage = () => {
                 <select
                     value={order}
                     onChange={(event) =>
-                        setOrder(event.target.value as "asc" | "desc")
+                        setOrder(
+                            event.target.value as "asc" | "desc"
+                        )
                     }
                 >
                     <option value="asc">Ascendente</option>
@@ -153,15 +162,24 @@ const GamesPage = () => {
                 </select>
             </section>
 
-            {error && <p className="form-error">{error}</p>}
+            {error && (
+                <p className="games-message form-error">
+                    {error}
+                </p>
+            )}
 
             {games.length === 0 && !error && (
-                <p>No se encontraron juegos.</p>
+                <p className="games-message">
+                    No se encontraron juegos.
+                </p>
             )}
 
             <section className="games-grid">
                 {games.map((game) => (
-                    <article className="game-card" key={game._id}>
+                    <article
+                        className="game-card"
+                        key={game._id}
+                    >
                         <div className="game-cover">
                             {game.imageUrl ? (
                                 <img
@@ -178,11 +196,15 @@ const GamesPage = () => {
                                 <h2>{game.title}</h2>
 
                                 {game.favorite && (
-                                    <span title="Favorito">★</span>
+                                    <span title="Favorito">
+                                        ★
+                                    </span>
                                 )}
                             </div>
 
-                            <p>{game.description}</p>
+                            <p className="game-description">
+                                {game.description}
+                            </p>
 
                             <div className="game-info">
                                 <span>
@@ -190,34 +212,45 @@ const GamesPage = () => {
                                 </span>
 
                                 {game.playTime && (
-                                    <span>⏱ {game.playTime} min</span>
+                                    <span>
+                                        ⏱️ {game.playTime} min
+                                    </span>
                                 )}
                             </div>
 
-                            <span className="game-status">
-                                {game.status === "owned"
-                                    ? "En colección"
-                                    : "Wishlist"}
-                            </span>
+                            {game.category && (
+                                <div className="game-category">
+                                    🏷️ {game.category}
+                                </div>
+                            )}
 
-                            <div className="game-actions">
-                                <Link
-                                    to={`/games/${game._id}/edit`}
-                                    className="edit-game-link"
-                                >
-                                    Editar
-                                </Link>
+                            <div className="game-card-footer">
+                                <span className="game-status">
+                                    {game.status === "owned"
+                                        ? "En colección"
+                                        : "Wishlist"}
+                                </span>
 
-                                <button
-                                    type="button"
-                                    className="delete-game-button"
-                                    onClick={() => handleDelete(game)}
-                                >
-                                    Eliminar
-                                </button>
+                                <div className="game-actions">
+                                    <Link
+                                        to={`/games/${game._id}/edit`}
+                                        className="edit-game-link"
+                                    >
+                                        Editar
+                                    </Link>
+
+                                    <button
+                                        type="button"
+                                        className="delete-game-button"
+                                        onClick={() =>
+                                            handleDelete(game)
+                                        }
+                                    >
+                                        Eliminar
+                                    </button>
+                                </div>
                             </div>
                         </div>
-
                     </article>
                 ))}
             </section>
