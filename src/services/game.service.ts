@@ -120,9 +120,28 @@ const updateGame = async (
     return result.data
 }
 
+const deleteGame = async (
+    id: string,
+    token: string
+): Promise<void> => {
+    const response = await fetch(`${API_URL}/games/${id}`, {
+        method: "DELETE",
+        headers: {
+            Authorization: `Bearer ${token}`
+        }
+    })
+
+    const result = await response.json()
+
+    if (!response.ok) {
+        throw new Error(result.error || "Error al eliminar el juego")
+    }
+}
+
 export {
     getGames,
     getGameById,
     createGame,
-    updateGame
+    updateGame,
+    deleteGame
 }

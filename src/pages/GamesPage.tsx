@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import type { IGame } from "../interfaces/game.interface.ts"
-import { getGames } from "../services/game.service.ts"
+import { deleteGame, getGames } from "../services/game.service.ts"
 import { Link } from "react-router-dom"
 
 const GamesPage = () => {
@@ -42,6 +42,37 @@ const GamesPage = () => {
 
         loadGames()
     }, [search, status, favoriteOnly, sortBy, order])
+
+    const handleDelete = async (game: IGame) => {
+        const confirmed = window.confirm(
+            `¿Seguro que querés eliminar "${game.title}"?`
+        )
+
+        if (!confirmed) {
+            return
+        }
+
+        const token = localStorage.getItem("token")
+
+        if (!token) {
+            setError("No hay una sesión iniciada")
+            return
+        }
+
+        try {
+            await deleteGame(game._id, token)
+
+            setGames((currentGames) =>
+                currentGames.filter(
+                    (currentGame) => currentGame._id !== game._id
+                )
+            )
+        } catch (error) {
+            if (error instanceof Error) {
+                setError(error.message)
+            }
+        }
+    }
 
     return (
         <main className="games-page">
@@ -151,12 +182,22 @@ const GamesPage = () => {
                                     : "Wishlist"}
                             </span>
                         </div>
-                        <Link
-                            to={`/games/${game._id}/edit`}
-                            className="edit-game-link"
-                        >
-                            Editar
-                        </Link>
+                        <div className="game-actions">
+                            <Link
+                                to={`/games/${game._id}/edit`}
+                                className="edit-game-link"
+                            >
+                                Editar
+                            </Link>
+
+                            <button
+                                type="button"
+                                className="delete-game-button"
+                                onClick={() => handleDelete(game)}
+                            >
+                                Eliminar
+                            </button>
+                        </div>
                     </article>
                 ))}
             </section>
