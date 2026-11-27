@@ -1,75 +1,144 @@
-# React + TypeScript + Vite
+# Boardgames - Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend del trabajo final del curso Full Stack de UTN.
 
-Currently, two official plugins are available:
+La aplicación permite gestionar una colección personal de juegos de mesa. Cada usuario puede registrarse, iniciar sesión y administrar su propia colección de forma independiente.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Funcionalidades
 
-## React Compiler
+- Registro de usuarios.
+- Inicio y cierre de sesión.
+- Rutas protegidas mediante autenticación.
+- Listado de juegos de mesa.
+- Crear nuevos juegos.
+- Editar juegos existentes.
+- Eliminar juegos.
+- Marcar y desmarcar juegos como favoritos.
+- Separar juegos entre colección y wishlist.
+- Buscar juegos por título.
+- Filtrar por estado y categoría.
+- Ordenar por título, duración y cantidad de jugadores.
+- Imágenes automáticas según la categoría cuando no se proporciona una URL.
+- Diseño responsive para escritorio, tablet y celular.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tecnologías utilizadas
 
-## Expanding the ESLint configuration
+- React
+- TypeScript
+- Vite
+- React Router
+- CSS
+- Fetch API
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Estructura principal
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```text
+src/
+├── assets/
+├── components/
+│   ├── Header.tsx
+│   ├── ProtectedRoute.tsx
+│   └── PublicRoute.tsx
+├── interfaces/
+│   ├── game.interface.ts
+│   └── user.interface.ts
+├── pages/
+│   ├── GameFormPage.tsx
+│   ├── GamesPage.tsx
+│   ├── LoginPage.tsx
+│   └── RegisterPage.tsx
+├── services/
+│   ├── auth.service.ts
+│   └── game.service.ts
+├── styles/
+│   └── App.css
+├── App.tsx
+└── main.tsx
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Instalación
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Clonar el repositorio e instalar las dependencias:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
 ```
+
+Iniciar el proyecto en modo desarrollo:
+
+```bash
+npm run dev
+```
+
+La aplicación se ejecutará por defecto en:
+
+```text
+http://localhost:5173
+```
+
+## Backend
+
+Este frontend consume una API REST desarrollada con Node.js, Express, TypeScript, MongoDB y JWT.
+
+Para utilizar todas las funcionalidades, el backend debe estar ejecutándose y conectado a una base de datos MongoDB.
+
+## Autenticación
+
+Al iniciar sesión correctamente, la API devuelve un token JWT.
+
+El frontend guarda el token en `localStorage` y lo utiliza para acceder a las rutas protegidas y realizar las operaciones relacionadas con los juegos del usuario autenticado.
+
+Cada usuario solamente puede acceder a los juegos que pertenecen a su propia cuenta.
+
+## Imágenes de los juegos
+
+El usuario puede ingresar una URL personalizada para la portada del juego.
+
+Si no se proporciona una imagen, la aplicación utiliza automáticamente una ilustración según la categoría seleccionada.
+
+Las categorías disponibles incluyen:
+
+- Abstracto
+- Aventura
+- Cartas
+- Construcción de mazos
+- Cooperativo
+- Deducción
+- Estrategia
+- Familiar
+- Gestión
+- Party
+
+Para cualquier otra categoría se utiliza una imagen genérica.
+
+## Build de producción
+
+Para generar la versión de producción:
+
+```bash
+npm run build
+```
+
+Los archivos generados se guardan en la carpeta:
+
+```text
+dist/
+```
+
+## Deploy
+
+Frontend:
+
+```text
+Pendiente de publicación
+```
+
+Backend:
+
+```text
+Pendiente de agregar enlace
+```
+
+## Autor
+
+Brian Garcia
