@@ -21,7 +21,7 @@ const Header = () => {
         <header className="main-header">
             <div className="main-header-content">
                 <Link to="/games" className="header-logo">
-                    Boardgames
+                    🎲 Boardgames
                 </Link>
 
                 <nav className="header-nav">

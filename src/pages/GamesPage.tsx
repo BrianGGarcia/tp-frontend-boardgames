@@ -8,6 +8,62 @@ import {
 import { Link, useSearchParams } from "react-router-dom"
 import { Header } from "../components/Header.tsx"
 
+import abstractoImg from "../assets/abstracto.png"
+import aventuraImg from "../assets/aventura.png"
+import cartasImg from "../assets/cartas.png"
+import construccionMazosImg from "../assets/construccion-de-mazos.png"
+import cooperativoImg from "../assets/cooperativo.png"
+import deduccionImg from "../assets/deduccion.png"
+import estrategiaImg from "../assets/estrategia.png"
+import familiarImg from "../assets/familiar.png"
+import gestionImg from "../assets/gestion.png"
+import otroImg from "../assets/otro.png"
+import partyImg from "../assets/party.png"
+
+
+const categoryImages: Record<string, string> = {
+    abstracto: abstractoImg,
+    aventura: aventuraImg,
+    cartas: cartasImg,
+    "construccion de mazos": construccionMazosImg,
+    cooperativo: cooperativoImg,
+    deduccion: deduccionImg,
+    estrategia: estrategiaImg,
+    familiar: familiarImg,
+    gestion: gestionImg,
+    party: partyImg
+}
+
+
+const normalizeCategory = (category?: string) => {
+    return category
+        ?.trim()
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+}
+
+
+const getCategoryImage = (category?: string) => {
+    const normalizedCategory = normalizeCategory(category)
+
+    if (!normalizedCategory) {
+        return otroImg
+    }
+
+    return categoryImages[normalizedCategory] ?? otroImg
+}
+
+
+const getGameImage = (game: IGame) => {
+    if (game.imageUrl?.trim()) {
+        return game.imageUrl
+    }
+
+    return getCategoryImage(game.category)
+}
+
+
 const GamesPage = () => {
     const [games, setGames] = useState<IGame[]>([])
     const [error, setError] = useState("")
@@ -19,20 +75,24 @@ const GamesPage = () => {
     const [order, setOrder] = useState<"asc" | "desc">("asc")
     const [expandedGameId, setExpandedGameId] = useState<string | null>(null)
     const [category, setCategory] = useState("")
-
     const [searchParams] = useSearchParams()
 
     useEffect(() => {
-        const statusParam = searchParams.get("status")
-        const favoriteParam = searchParams.get("favorite")
+        const urlStatus = searchParams.get("status")
+        const urlFavorite = searchParams.get("favorite")
 
-        if (favoriteParam === "true") {
-            setStatus("favorite")
+        if (urlStatus === "wishlist") {
+            setStatus("wishlist")
             return
         }
 
-        if (statusParam === "wishlist" || statusParam === "owned") {
-            setStatus(statusParam)
+        if (urlStatus === "owned") {
+            setStatus("owned")
+            return
+        }
+
+        if (urlFavorite === "true") {
+            setStatus("favorite")
             return
         }
 
@@ -77,6 +137,7 @@ const GamesPage = () => {
         loadGames()
     }, [search, status, category, sortBy, order])
 
+
     const handleDelete = async (game: IGame) => {
         const confirmed = window.confirm(
             `¿Seguro que querés eliminar "${game.title}"?`
@@ -107,6 +168,7 @@ const GamesPage = () => {
             }
         }
     }
+
 
     const handleToggleFavorite = async (game: IGame) => {
         const token = localStorage.getItem("token")
@@ -144,6 +206,7 @@ const GamesPage = () => {
         }
     }
 
+
     return (
         <>
             <Header />
@@ -175,6 +238,7 @@ const GamesPage = () => {
                     </Link>
                 </section>
 
+
                 <section className="games-filters">
                     <div className="search-filter">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -189,6 +253,7 @@ const GamesPage = () => {
                             onChange={(event) => setSearch(event.target.value)}
                         />
                     </div>
+
 
                     <select
                         value={status}
@@ -208,6 +273,7 @@ const GamesPage = () => {
                         <option value="favorite">Estado: Favoritos</option>
                     </select>
 
+
                     <select
                         value={category}
                         onChange={(event) => setCategory(event.target.value)}
@@ -217,7 +283,9 @@ const GamesPage = () => {
                         <option value="Aventura">Categoría: Aventura</option>
                         <option value="Familiar">Categoría: Familiar</option>
                         <option value="Party">Categoría: Party</option>
-                        <option value="Cooperativo">Categoría: Cooperativo</option>
+                        <option value="Cooperativo">
+                            Categoría: Cooperativo
+                        </option>
                         <option value="Cartas">Categoría: Cartas</option>
                         <option value="Construcción de mazos">
                             Categoría: Construcción de mazos
@@ -227,21 +295,29 @@ const GamesPage = () => {
                         <option value="Abstracto">Categoría: Abstracto</option>
                     </select>
 
+
                     <select
                         value={`${sortBy}-${order}`}
                         onChange={(event) => {
-                            const [newSortBy, newOrder] = event.target.value.split("-")
+                            const [newSortBy, newOrder] =
+                                event.target.value.split("-")
 
                             setSortBy(newSortBy)
                             setOrder(newOrder as "asc" | "desc")
                         }}
                     >
-                        <option value="title-asc">Orden: Título (A-Z)</option>
-                        <option value="title-desc">Orden: Título (Z-A)</option>
+                        <option value="title-asc">
+                            Orden: Título (A-Z)
+                        </option>
+
+                        <option value="title-desc">
+                            Orden: Título (Z-A)
+                        </option>
 
                         <option value="playTime-asc">
                             Orden: Duración (menor a mayor)
                         </option>
+
                         <option value="playTime-desc">
                             Orden: Duración (mayor a menor)
                         </option>
@@ -249,11 +325,13 @@ const GamesPage = () => {
                         <option value="minPlayers-asc">
                             Orden: Jugadores (menor a mayor)
                         </option>
+
                         <option value="minPlayers-desc">
                             Orden: Jugadores (mayor a menor)
                         </option>
                     </select>
                 </section>
+
 
                 {error && (
                     <p className="games-message form-error">
@@ -261,11 +339,13 @@ const GamesPage = () => {
                     </p>
                 )}
 
+
                 {games.length === 0 && !error && (
                     <p className="games-message">
                         No se encontraron juegos.
                     </p>
                 )}
+
 
                 <section className="games-grid">
                     {games.map((game) => (
@@ -274,30 +354,37 @@ const GamesPage = () => {
                             key={game._id}
                         >
                             <div className="game-cover">
-                                {game.imageUrl ? (
-                                    <img
-                                        src={game.imageUrl}
-                                        alt={`Portada de ${game.title}`}
-                                    />
-                                ) : (
-                                    <span className="game-cover-placeholder">🎲</span>
-                                )}
+                                <img
+                                    src={getGameImage(game)}
+                                    alt={`Portada de ${game.title}`}
+                                    onError={(event) => {
+                                        event.currentTarget.src =
+                                            getCategoryImage(game.category)
+                                    }}
+                                />
+
 
                                 <button
                                     type="button"
                                     className={`favorite-button ${game.favorite ? "active" : ""
                                         }`}
-                                    onClick={() => handleToggleFavorite(game)}
+                                    onClick={() =>
+                                        handleToggleFavorite(game)
+                                    }
                                     title={
                                         game.favorite
                                             ? "Quitar de favoritos"
                                             : "Agregar a favoritos"
                                     }
                                 >
-                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        aria-hidden="true"
+                                    >
                                         <path d="M12 2.8l2.8 5.7 6.3.9-4.6 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2-4.6-4.4 6.3-.9L12 2.8z" />
                                     </svg>
                                 </button>
+
 
                                 <span
                                     className={`game-status ${game.status === "wishlist"
@@ -311,39 +398,48 @@ const GamesPage = () => {
                                 </span>
                             </div>
 
+
                             <div className="game-card-content">
                                 <div className="game-card-title">
                                     <h2>{game.title}</h2>
                                 </div>
 
+
                                 <div className="game-description-wrapper">
                                     <p
-                                        className={`game-description ${expandedGameId === game._id ? "expanded" : ""
+                                        className={`game-description ${expandedGameId === game._id
+                                            ? "expanded"
+                                            : ""
                                             }`}
                                     >
                                         {game.description}
                                     </p>
 
+
                                     <div className="description-toggle-space">
-                                        {game.description && game.description.length > 100 && (
-                                            <button
-                                                type="button"
-                                                className="description-toggle"
-                                                onClick={() =>
-                                                    setExpandedGameId(
-                                                        expandedGameId === game._id
-                                                            ? null
-                                                            : game._id
-                                                    )
-                                                }
-                                            >
-                                                {expandedGameId === game._id
-                                                    ? "Ver menos"
-                                                    : "Ver más"}
-                                            </button>
-                                        )}
+                                        {game.description &&
+                                            game.description.length > 100 && (
+                                                <button
+                                                    type="button"
+                                                    className="description-toggle"
+                                                    onClick={() =>
+                                                        setExpandedGameId(
+                                                            expandedGameId ===
+                                                                game._id
+                                                                ? null
+                                                                : game._id
+                                                        )
+                                                    }
+                                                >
+                                                    {expandedGameId ===
+                                                        game._id
+                                                        ? "Ver menos"
+                                                        : "Ver más"}
+                                                </button>
+                                            )}
                                     </div>
                                 </div>
+
 
                                 <div className="game-details">
                                     <div className="game-detail">
@@ -371,6 +467,7 @@ const GamesPage = () => {
                                         </div>
                                     )}
                                 </div>
+
 
                                 <div className="game-card-footer">
                                     <div className="game-actions">
