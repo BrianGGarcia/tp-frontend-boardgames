@@ -127,17 +127,8 @@ dist/
 
 ## Deploy
 
-Frontend:
-
-```text
-Pendiente de publicación
-```
-
-Backend:
-
-```text
-Pendiente de agregar enlace
-```
+- [Frontend en Vercel](https://tp-frontend-boardgames.vercel.app/)
+- [Backend en Render](https://tp-api-boardgames.onrender.com/)
 
 ## Autor
 
