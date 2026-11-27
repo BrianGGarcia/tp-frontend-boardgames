@@ -74,6 +74,11 @@ const GamesPage = () => {
         }
     }
 
+    const handleLogout = () => {
+        localStorage.removeItem("token")
+        window.location.href = "/"
+    }
+
     return (
         <main className="games-page">
             <header className="games-header">
@@ -82,9 +87,22 @@ const GamesPage = () => {
                     <h1>Mis juegos</h1>
                 </div>
 
-                <Link className="primary-button add-game-button" to="/games/new">
-                    + Agregar juego
-                </Link>
+                <div className="games-header-actions">
+                    <Link
+                        to="/games/new"
+                        className="primary-button add-game-button"
+                    >
+                        + Agregar juego
+                    </Link>
+
+                    <button
+                        type="button"
+                        className="logout-button"
+                        onClick={handleLogout}
+                    >
+                        Cerrar sesión
+                    </button>
+                </div>
             </header>
 
             <section className="games-filters">

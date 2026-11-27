@@ -3,6 +3,7 @@ import { LoginPage } from "./pages/LoginPage.tsx"
 import { RegisterPage } from "./pages/RegisterPage.tsx"
 import { GamesPage } from "./pages/GamesPage.tsx"
 import { GameFormPage } from "./pages/GameFormPage.tsx"
+import { ProtectedRoute } from "./components/ProtectedRoute.tsx"
 import "./styles/App.css"
 
 function App() {
@@ -10,9 +11,12 @@ function App() {
     <Routes>
       <Route path="/" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
-      <Route path="/games" element={<GamesPage />} />
-      <Route path="/games/new" element={<GameFormPage />} />
-      <Route path="/games/:id/edit" element={<GameFormPage />} />
+
+      <Route element={<ProtectedRoute />}>
+        <Route path="/games" element={<GamesPage />} />
+        <Route path="/games/new" element={<GameFormPage />} />
+        <Route path="/games/:id/edit" element={<GameFormPage />} />
+      </Route>
     </Routes>
   )
 }

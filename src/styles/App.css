@@ -377,3 +377,25 @@
 .game-form-card button:hover {
     background: #812638;
 }
+
+.games-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logout-button {
+    padding: 12px 18px;
+    border: 1px solid #9c3043;
+    border-radius: 7px;
+    background: transparent;
+    color: #9c3043;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.logout-button:hover {
+    background: #9c3043;
+    color: white;
+}
