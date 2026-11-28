@@ -69,8 +69,8 @@ const GamesPage = () => {
     const [error, setError] = useState("")
     const [search, setSearch] = useState("")
     const [status, setStatus] = useState<
-        "" | "owned" | "wishlist" | "favorite"
-    >("")
+        "owned" | "wishlist" | "favorite"
+    >("owned")
     const [sortBy, setSortBy] = useState("title")
     const [order, setOrder] = useState<"asc" | "desc">("asc")
     const [expandedGameId, setExpandedGameId] = useState<string | null>(null)
@@ -96,7 +96,7 @@ const GamesPage = () => {
             return
         }
 
-        setStatus("")
+        setStatus("owned")
     }, [searchParams])
 
     useEffect(() => {
@@ -114,9 +114,9 @@ const GamesPage = () => {
                 const gamesData = await getGames(token, {
                     title: search || undefined,
                     status:
-                        status === "owned" || status === "wishlist"
-                            ? status
-                            : undefined,
+                        status === "favorite"
+                            ? "owned"
+                            : status,
                     favorite:
                         status === "favorite"
                             ? true
@@ -212,6 +212,20 @@ const GamesPage = () => {
         }
     }
 
+    const pageTitle =
+        status === "favorite"
+            ? "Favoritos"
+            : status === "wishlist"
+                ? "Wishlist"
+                : "Mis juegos"
+
+    const pageSubtitle =
+        status === "favorite"
+            ? "Tus juegos favoritos de la colección."
+            : status === "wishlist"
+                ? "Juegos que querés agregar a tu colección."
+                : "Gestioná tu colección de juegos de mesa."
+
 
     return (
         <>
@@ -221,17 +235,9 @@ const GamesPage = () => {
 
                 <section className="games-title-section">
                     <div className="games-title-content">
-                        <div className="games-title-icon">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M12 2.5 3 7.5 12 12.5 21 7.5 12 2.5Z" />
-                                <path d="M3 11.5 12 16.5 21 11.5" />
-                                <path d="M3 15.5 12 20.5 21 15.5" />
-                            </svg>
-                        </div>
-
                         <div>
-                            <h1>Mis juegos</h1>
-                            <p>Gestioná tu colección de juegos de mesa.</p>
+                            <h1>{pageTitle}</h1>
+                            <p>{pageSubtitle}</p>
                         </div>
                     </div>
 
@@ -259,25 +265,6 @@ const GamesPage = () => {
                             onChange={(event) => setSearch(event.target.value)}
                         />
                     </div>
-
-
-                    <select
-                        value={status}
-                        onChange={(event) =>
-                            setStatus(
-                                event.target.value as
-                                | ""
-                                | "owned"
-                                | "wishlist"
-                                | "favorite"
-                            )
-                        }
-                    >
-                        <option value="">Estado: Todos</option>
-                        <option value="owned">Estado: En colección</option>
-                        <option value="wishlist">Estado: Wishlist</option>
-                        <option value="favorite">Estado: Favoritos</option>
-                    </select>
 
 
                     <select

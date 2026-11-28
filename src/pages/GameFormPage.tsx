@@ -11,9 +11,9 @@ import { Header } from "../components/Header.tsx"
 const GameFormPage = () => {
     const [title, setTitle] = useState("")
     const [description, setDescription] = useState("")
-    const [minPlayers, setMinPlayers] = useState(1)
-    const [maxPlayers, setMaxPlayers] = useState(1)
-    const [playTime, setPlayTime] = useState(30)
+    const [minPlayers, setMinPlayers] = useState<number | "">(1)
+    const [maxPlayers, setMaxPlayers] = useState<number | "">(1)
+    const [playTime, setPlayTime] = useState<number | "">(30)
     const [category, setCategory] = useState("")
     const [otherCategory, setOtherCategory] = useState("")
     const [imageUrl, setImageUrl] = useState("")
@@ -91,13 +91,18 @@ const GameFormPage = () => {
             return
         }
 
+        if (minPlayers === "" || maxPlayers === "") {
+            setError("Completá la cantidad de jugadores")
+            return
+        }
+
         try {
             const gameData = {
                 title,
                 description,
                 minPlayers,
                 maxPlayers,
-                playTime,
+                playTime: playTime === "" ? undefined : playTime,
                 category: category === "Otro" ? otherCategory : category,
                 imageUrl,
                 status,
@@ -199,7 +204,13 @@ const GameFormPage = () => {
                                     min="1"
                                     placeholder="Ej: 1"
                                     value={minPlayers}
-                                    onChange={(event) => setMinPlayers(Number(event.target.value))}
+                                    onChange={(event) =>
+                                        setMinPlayers(
+                                            event.target.value === ""
+                                                ? ""
+                                                : Number(event.target.value)
+                                        )
+                                    }
                                     required
                                 />
                             </div>
@@ -214,7 +225,13 @@ const GameFormPage = () => {
                                     min="1"
                                     placeholder="Ej: 4"
                                     value={maxPlayers}
-                                    onChange={(event) => setMaxPlayers(Number(event.target.value))}
+                                    onChange={(event) =>
+                                        setMaxPlayers(
+                                            event.target.value === ""
+                                                ? ""
+                                                : Number(event.target.value)
+                                        )
+                                    }
                                     required
                                 />
                             </div>
@@ -225,9 +242,14 @@ const GameFormPage = () => {
                                     id="playTime"
                                     type="number"
                                     min="1"
+                                    placeholder="Ej: 60"
                                     value={playTime}
                                     onChange={(event) =>
-                                        setPlayTime(Number(event.target.value))
+                                        setPlayTime(
+                                            event.target.value === ""
+                                                ? ""
+                                                : Number(event.target.value)
+                                        )
                                     }
                                 />
                             </div>

@@ -421,28 +421,6 @@ body {
     font-size: 0.95rem;
 }
 
-.games-title-icon {
-    width: 58px;
-    height: 58px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    color: #9c3043;
-}
-
-.games-title-icon svg {
-    width: 46px;
-    height: 46px;
-
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
 .add-game-button {
     border: none;
 
@@ -1217,6 +1195,24 @@ body {
     }
 }
 
+@media (min-width: 701px) and (max-width: 1050px) {
+    .games-filters {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .games-filters .search-filter {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+
+    .games-filters select {
+        width: 100%;
+        max-width: none;
+    }
+}
+
 @media (max-width: 700px) {
 
     .main-header-content {
@@ -1281,20 +1277,25 @@ body {
         padding: 16px;
     }
 
+    .header-nav {
+        gap: 4px;
+    }
+
+    .header-nav a {
+        padding: 9px 4px;
+        font-size: 0.78rem;
+        white-space: nowrap;
+    }
+
+    .header-nav a svg {
+        width: 14px;
+        height: 14px;
+    }
+
     /* Títulos de página */
 
     .games-title-content {
         gap: 12px;
-    }
-
-    .games-title-icon {
-        width: 50px;
-        height: 50px;
-    }
-
-    .games-title-icon svg {
-        width: 40px;
-        height: 40px;
     }
 
     .games-title-content h1,
@@ -1305,6 +1306,40 @@ body {
     .games-title-content p,
     .game-form-header p {
         font-size: 0.9rem;
+    }
+
+    .games-title-section {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .games-title-content {
+        transform: none;
+    }
+
+    .add-game-button {
+        width: auto;
+        height: 38px;
+        padding: 0 14px;
+
+        align-self: flex-end;
+
+        font-size: 0.9rem;
+    }
+
+    .add-game-plus {
+        margin-right: 6px;
+        font-size: 1.35rem;
+    }
+
+    .games-filters {
+        width: 100%;
+    }
+
+    .games-filters .search-filter,
+    .games-filters select {
+        width: 100%;
     }
 
     /* Formulario */
@@ -1320,6 +1355,20 @@ body {
 
     #description {
         min-height: 160px;
+    }
+
+    .game-form-actions button {
+        font-size: 0.82rem;
+        white-space: nowrap;
+    }
+
+    .game-form-actions {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .game-form-actions button {
+        flex: 0 0 120px;
     }
 
     /* Cards */
