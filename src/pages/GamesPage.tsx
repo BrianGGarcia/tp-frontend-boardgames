@@ -189,8 +189,14 @@ const GamesPage = () => {
                 token
             )
 
-            setGames((currentGames) =>
-                currentGames.map((currentGame) =>
+            setGames((currentGames) => {
+                if (status === "favorite" && !newFavorite) {
+                    return currentGames.filter(
+                        (currentGame) => currentGame._id !== game._id
+                    )
+                }
+
+                return currentGames.map((currentGame) =>
                     currentGame._id === game._id
                         ? {
                             ...currentGame,
@@ -198,7 +204,7 @@ const GamesPage = () => {
                         }
                         : currentGame
                 )
-            )
+            })
         } catch (error) {
             if (error instanceof Error) {
                 setError(error.message)
