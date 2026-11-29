@@ -40,6 +40,8 @@ src/
 │   ├── Header.tsx
 │   ├── ProtectedRoute.tsx
 │   └── PublicRoute.tsx
+├── constants/
+│   └── categories.ts
 ├── interfaces/
 │   ├── game.interface.ts
 │   └── user.interface.ts
@@ -54,6 +56,7 @@ src/
 ├── styles/
 │   └── App.css
 ├── App.tsx
+├── index.css
 └── main.tsx
 ```
 
@@ -62,6 +65,8 @@ src/
 Clonar el repositorio e instalar las dependencias:
 
 ```bash
+git clone https://github.com/BrianGGarcia/tp-frontend-boardgames.git
+cd tp-frontend-boardgames
 npm install
 ```
 
@@ -79,9 +84,21 @@ http://localhost:5173
 
 ## Backend
 
-Este frontend consume una API REST desarrollada con Node.js, Express, TypeScript, MongoDB y JWT.
+Este frontend consume la API REST del repositorio [tp-api-boardgames](https://github.com/BrianGGarcia/tp-api-boardgames), desarrollada con Node.js, Express, TypeScript, MongoDB y JWT.
 
-Para utilizar todas las funcionalidades, el backend debe estar ejecutándose y conectado a una base de datos MongoDB.
+Por defecto, el frontend utiliza la API desplegada en Render:
+
+```text
+https://tp-api-boardgames.onrender.com
+```
+
+Para usar la API en local, cambiar la constante `API_URL` en `src/services/auth.service.ts` y `src/services/game.service.ts` por:
+
+```text
+http://localhost:3000
+```
+
+La API desplegada en Render puede tardar unos segundos en responder la primera petición si estuvo inactiva.
 
 ## Autenticación
 
@@ -110,9 +127,17 @@ Las categorías disponibles incluyen:
 - Gestión
 - Party
 
-Para cualquier otra categoría se utiliza una imagen genérica.
+Además, se puede elegir la opción **Otro** para escribir una categoría personalizada. Estas categorías utilizan una imagen genérica.
+
+En el listado, el filtro **Categoría: Otro** muestra todos los juegos con categorías personalizadas.
 
 ## Build de producción
+
+Para revisar el código con ESLint:
+
+```bash
+npm run lint
+```
 
 Para generar la versión de producción:
 
