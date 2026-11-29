@@ -19,6 +19,7 @@ import familiarImg from "../assets/familiar.png"
 import gestionImg from "../assets/gestion.png"
 import otroImg from "../assets/otro.png"
 import partyImg from "../assets/party.png"
+import { DEFAULT_CATEGORIES } from "../constants/categories.ts"
 
 
 const categoryImages: Record<string, string> = {
@@ -261,20 +262,11 @@ const GamesPage = () => {
                         onChange={(event) => setCategory(event.target.value)}
                     >
                         <option value="">Categoría: Todas</option>
-                        <option value="Estrategia">Categoría: Estrategia</option>
-                        <option value="Aventura">Categoría: Aventura</option>
-                        <option value="Familiar">Categoría: Familiar</option>
-                        <option value="Party">Categoría: Party</option>
-                        <option value="Cooperativo">
-                            Categoría: Cooperativo
-                        </option>
-                        <option value="Cartas">Categoría: Cartas</option>
-                        <option value="Construcción de mazos">
-                            Categoría: Construcción de mazos
-                        </option>
-                        <option value="Gestión">Categoría: Gestión</option>
-                        <option value="Deducción">Categoría: Deducción</option>
-                        <option value="Abstracto">Categoría: Abstracto</option>
+                        {DEFAULT_CATEGORIES.map((categoryOption) => (
+                            <option key={categoryOption} value={categoryOption}>
+                                Categoría: {categoryOption}
+                            </option>
+                        ))}
                         <option value="Otro">Categoría: Otro</option>
                     </select>
 

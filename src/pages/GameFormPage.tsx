@@ -7,6 +7,7 @@ import {
     updateGame
 } from "../services/game.service.ts"
 import { Header } from "../components/Header.tsx"
+import { DEFAULT_CATEGORIES } from "../constants/categories.ts"
 
 const GameFormPage = () => {
     const [title, setTitle] = useState("")
@@ -24,19 +25,6 @@ const GameFormPage = () => {
     const navigate = useNavigate()
     const { id } = useParams()
     const isEditing = Boolean(id)
-
-    const categories = [
-        "Estrategia",
-        "Aventura",
-        "Familiar",
-        "Party",
-        "Cooperativo",
-        "Cartas",
-        "Construcción de mazos",
-        "Gestión",
-        "Deducción",
-        "Abstracto"
-    ]
 
     useEffect(() => {
         const loadGame = async () => {
@@ -59,7 +47,7 @@ const GameFormPage = () => {
                 setMinPlayers(game.minPlayers)
                 setMaxPlayers(game.maxPlayers)
                 setPlayTime(game.playTime ?? "")
-                if (game.category && categories.includes(game.category)) {
+                if (game.category && DEFAULT_CATEGORIES.includes(game.category)) {
                     setCategory(game.category)
                 } else if (game.category) {
                     setCategory("Otro")
@@ -263,16 +251,11 @@ const GameFormPage = () => {
                                     onChange={(event) => setCategory(event.target.value)}
                                 >
                                     <option value="">Seleccioná una categoría</option>
-                                    <option value="Estrategia">Estrategia</option>
-                                    <option value="Aventura">Aventura</option>
-                                    <option value="Familiar">Familiar</option>
-                                    <option value="Party">Party</option>
-                                    <option value="Cooperativo">Cooperativo</option>
-                                    <option value="Cartas">Cartas</option>
-                                    <option value="Construcción de mazos">Construcción de mazos</option>
-                                    <option value="Gestión">Gestión</option>
-                                    <option value="Deducción">Deducción</option>
-                                    <option value="Abstracto">Abstracto</option>
+                                    {DEFAULT_CATEGORIES.map((categoryOption) => (
+                                        <option key={categoryOption} value={categoryOption}>
+                                            {categoryOption}
+                                        </option>
+                                    ))}
                                     <option value="Otro">Otro</option>
                                 </select>
 
