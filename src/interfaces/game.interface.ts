@@ -4,7 +4,7 @@ interface IGame {
     description?: string
     minPlayers: number
     maxPlayers: number
-    playTime?: number
+    playTime?: number | null
     category?: string
     imageUrl?: string
     status: "owned" | "wishlist"
@@ -17,7 +17,7 @@ interface ICreateGameData {
     description?: string
     minPlayers: number
     maxPlayers: number
-    playTime?: number
+    playTime?: number | null
     category?: string
     imageUrl?: string
     status: "owned" | "wishlist"

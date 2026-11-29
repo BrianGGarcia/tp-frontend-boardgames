@@ -102,7 +102,7 @@ const GameFormPage = () => {
                 description,
                 minPlayers,
                 maxPlayers,
-                playTime: playTime === "" ? undefined : playTime,
+                playTime: playTime === "" ? null : playTime,
                 category: category === "Otro" ? otherCategory : category,
                 imageUrl,
                 status,
