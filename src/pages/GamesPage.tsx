@@ -63,41 +63,30 @@ const getGameImage = (game: IGame) => {
     return getCategoryImage(game.category)
 }
 
+type GamesView = "owned" | "wishlist" | "favorite"
+
+const getViewFromParams = (searchParams: URLSearchParams): GamesView => {
+    if (searchParams.get("status") === "wishlist") {
+        return "wishlist"
+    }
+
+    if (searchParams.get("favorite") === "true") {
+        return "favorite"
+    }
+
+    return "owned"
+}
 
 const GamesPage = () => {
     const [games, setGames] = useState<IGame[]>([])
     const [error, setError] = useState("")
     const [search, setSearch] = useState("")
-    const [status, setStatus] = useState<
-        "owned" | "wishlist" | "favorite"
-    >("owned")
     const [sortBy, setSortBy] = useState("title")
     const [order, setOrder] = useState<"asc" | "desc">("asc")
     const [expandedGameId, setExpandedGameId] = useState<string | null>(null)
     const [category, setCategory] = useState("")
     const [searchParams] = useSearchParams()
-
-    useEffect(() => {
-        const urlStatus = searchParams.get("status")
-        const urlFavorite = searchParams.get("favorite")
-
-        if (urlStatus === "wishlist") {
-            setStatus("wishlist")
-            return
-        }
-
-        if (urlStatus === "owned") {
-            setStatus("owned")
-            return
-        }
-
-        if (urlFavorite === "true") {
-            setStatus("favorite")
-            return
-        }
-
-        setStatus("owned")
-    }, [searchParams])
+    const status = getViewFromParams(searchParams)
 
     useEffect(() => {
         const loadGames = async () => {
