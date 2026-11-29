@@ -1,4 +1,4 @@
-# Boardgames - Frontend
+# TP Frontend Boardgames
 
 Frontend del trabajo final del curso Full Stack de UTN.
 
@@ -13,10 +13,11 @@ La aplicación permite gestionar una colección personal de juegos de mesa. Cada
 - Crear nuevos juegos.
 - Editar juegos existentes.
 - Eliminar juegos.
-- Marcar y desmarcar juegos como favoritos.
+- Marcar y desmarcar como favoritos los juegos de la colección.
 - Separar juegos entre colección y wishlist.
+- Navegar entre Mis juegos, Favoritos y Wishlist.
 - Buscar juegos por título.
-- Filtrar por estado y categoría.
+- Filtrar juegos por categoría.
 - Ordenar por título, duración y cantidad de jugadores.
 - Imágenes automáticas según la categoría cuando no se proporciona una URL.
 - Diseño responsive para escritorio, tablet y celular.

@@ -58,7 +58,7 @@ const GameFormPage = () => {
                 setDescription(game.description || "")
                 setMinPlayers(game.minPlayers)
                 setMaxPlayers(game.maxPlayers)
-                setPlayTime(game.playTime || 30)
+                setPlayTime(game.playTime ?? "")
                 if (game.category && categories.includes(game.category)) {
                     setCategory(game.category)
                 } else if (game.category) {
@@ -106,7 +106,7 @@ const GameFormPage = () => {
                 category: category === "Otro" ? otherCategory : category,
                 imageUrl,
                 status,
-                favorite
+                favorite: status === "owned" ? favorite : false
             }
 
             if (isEditing && id) {
@@ -307,23 +307,28 @@ const GameFormPage = () => {
                                             name="status"
                                             value="wishlist"
                                             checked={status === "wishlist"}
-                                            onChange={() => setStatus("wishlist")}
+                                            onChange={() => {
+                                                setStatus("wishlist")
+                                                setFavorite(false)
+                                            }}
                                         />
                                         En mi wishlist
                                     </label>
                                 </div>
                             </div>
 
-                            <label className="favorite-option">
-                                <input
-                                    type="checkbox"
-                                    checked={favorite}
-                                    onChange={(event) =>
-                                        setFavorite(event.target.checked)
-                                    }
-                                />
-                                Favorito
-                            </label>
+                            {status === "owned" && (
+                                <label className="favorite-option">
+                                    <input
+                                        type="checkbox"
+                                        checked={favorite}
+                                        onChange={(event) =>
+                                            setFavorite(event.target.checked)
+                                        }
+                                    />
+                                    Favorito
+                                </label>
+                            )}
                         </div>
                     </div>
 

@@ -357,26 +357,25 @@ const GamesPage = () => {
                                 />
 
 
-                                <button
-                                    type="button"
-                                    className={`favorite-button ${game.favorite ? "active" : ""
-                                        }`}
-                                    onClick={() =>
-                                        handleToggleFavorite(game)
-                                    }
-                                    title={
-                                        game.favorite
-                                            ? "Quitar de favoritos"
-                                            : "Agregar a favoritos"
-                                    }
-                                >
-                                    <svg
-                                        viewBox="0 0 24 24"
-                                        aria-hidden="true"
+                                {game.status === "owned" && (
+                                    <button
+                                        type="button"
+                                        className={`favorite-button ${game.favorite ? "active" : ""}`}
+                                        onClick={() => handleToggleFavorite(game)}
+                                        title={
+                                            game.favorite
+                                                ? "Quitar de favoritos"
+                                                : "Agregar a favoritos"
+                                        }
                                     >
-                                        <path d="M12 2.8l2.8 5.7 6.3.9-4.6 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2-4.6-4.4 6.3-.9L12 2.8z" />
-                                    </svg>
-                                </button>
+                                        <svg
+                                            viewBox="0 0 24 24"
+                                            aria-hidden="true"
+                                        >
+                                            <path d="M12 2.8l2.8 5.7 6.3.9-4.6 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2-4.6-4.4 6.3-.9L12 2.8z" />
+                                        </svg>
+                                    </button>
+                                )}
 
 
                                 <span
