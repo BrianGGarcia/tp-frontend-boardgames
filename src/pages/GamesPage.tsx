@@ -286,6 +286,7 @@ const GamesPage = () => {
                         <option value="Gestión">Categoría: Gestión</option>
                         <option value="Deducción">Categoría: Deducción</option>
                         <option value="Abstracto">Categoría: Abstracto</option>
+                        <option value="Otro">Categoría: Otro</option>
                     </select>
 
 

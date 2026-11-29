@@ -1,4 +1,4 @@
-import { Route, Routes } from "react-router-dom"
+import { Navigate, Route, Routes } from "react-router-dom"
 import { LoginPage } from "./pages/LoginPage.tsx"
 import { RegisterPage } from "./pages/RegisterPage.tsx"
 import { GamesPage } from "./pages/GamesPage.tsx"
@@ -20,7 +20,10 @@ function App() {
         <Route path="/games/new" element={<GameFormPage />} />
         <Route path="/games/:id/edit" element={<GameFormPage />} />
       </Route>
+
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
+
   )
 }
 
